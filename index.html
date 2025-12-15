@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Dustbin Reward System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+<h2>Smart Dustbin Reward System</h2>
+
+<input id="uid" placeholder="Enter UID">
+<br><br>
+<input id="name" placeholder="Enter Name">
+<br><br>
+
+<button onclick="register()">Register</button>
+<button onclick="getScore()">View Score</button>
+
+<p id="result"></p>
+
+<script>
+const API = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+
+function register() {
+  let uid = document.getElementById("uid").value;
+  let name = document.getElementById("name").value;
+
+  fetch(`${API}?action=register&uid=${uid}&name=${name}`)
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("result").innerText = data;
+    });
+}
+
+function getScore() {
+  let uid = document.getElementById("uid").value;
+
+  fetch(`${API}?action=getUser&uid=${uid}`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerText =
+        "Name: " + data.name +
+        "\nTotal Points: " + data.total +
+        "\nToday Points: " + data.today;
+    });
+}
+</script>
+
+</body>
+</html>
